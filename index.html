@@ -79,6 +79,11 @@ dialog button{position:absolute;top:8px;right:8px;background:#fff;border:0;borde
 .tools ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .tools li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:500}
 
+.more{display:flex;justify-content:center;margin-top:14px}
+.more .btn{border:0;cursor:pointer;font:inherit;font-weight:500;font-size:.95rem}
+.grid .extra{display:none}.grid.open .extra{display:block}
+.tools li{display:flex;align-items:center;gap:12px}
+.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;font-weight:800;font-size:.95rem;background:var(--b);color:var(--c);border:1px solid rgba(255,255,255,.14)}
 /* contact */
 .contact-card{margin:90px 12px 0;border-radius:32px;background:var(--lime);color:var(--ink);padding:70px 0}
 .contact-card h2{font-size:clamp(2.2rem,6.5vw,4.6rem);max-width:15ch;margin-bottom:28px}
@@ -105,7 +110,7 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 <body>
 
 <header class="hero">
-  <img class="hero-photo" src="profile.jpg" alt="Portrait of Olujimi Olugbenga Amos" onerror="this.remove()">
+  <img class="hero-photo" src="profile.jpg" alt="Portrait of Olujimi Olugbenga Amos">
   <div class="wrap">
     <nav>
       <b>Gbengs</b>
@@ -148,13 +153,17 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 <section id="work">
   <div class="wrap">
     <h2 class="head">Recent work</h2>
-    <div class="grid">
+    <div class="grid" id="grid">
       <button class="card" data-full="work-1.jpg"><img src="work-1.jpg" alt="Enter into the New Week with Style, Autos by GT" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>Enter into the New Week with Style</b>Autos by GT, weekly social media campaign</span></button>
       <button class="card" data-full="work-2.jpg"><img src="work-2.jpg" alt="Happy New Year, House of Sunmisola" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>Happy New Year</b>House of Sunmisola, festive social media design</span></button>
       <button class="card" data-full="work-3.jpg"><img src="work-3.jpg" alt="Welcome to 2027, Autos by GT" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>Welcome to 2027</b>Autos by GT, new year campaign</span></button>
       <button class="card" data-full="work-4.jpg"><img src="work-4.jpg" alt="House of Sunmisola logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>House of Sunmisola</b>Logo and brand identity</span></button>
       <button class="card" data-full="work-5.jpg"><img src="work-5.jpg" alt="WeTalk Podcast logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>WeTalk Podcast</b>Logo and brand identity</span></button>
+      <button class="card extra" data-full="work-6.jpg"><img src="work-6.jpg" alt="Merry Christmas, Autos by GT" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>Merry Christmas</b>Autos by GT, festive greeting</span></button>
+      <button class="card extra" data-full="work-7.jpg"><img src="work-7.jpg" alt="Football boot logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="cap"><b>Football boot logo</b>Sports logo design</span></button>
+      <!-- More fliers named work-8.jpg, work-9.jpg and so on appear here automatically -->
     </div>
+    <div class="more"><button class="btn" id="moreBtn" aria-expanded="false"><span>See more work</span> <i>+</i></button></div>
   </div>
 </section>
 <dialog id="viewer" aria-label="Project preview"><button aria-label="Close preview">&times;</button><img alt=""></dialog>
@@ -172,11 +181,17 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
   </div>
 </section>
 
-<!-- TOOLS: remove the word hidden below and list your software as <li> items -->
-<section class="tools" hidden>
+<section class="tools">
   <div class="wrap">
     <h2 class="head">Tools I use</h2>
-    <ul><li>Tool name</li></ul>
+    <!-- Delete any line for a tool you do not use -->
+    <ul>
+      <li><span class="ic" style="--b:#001e36;--c:#31a8ff">Ps</span>Photoshop</li>
+      <li><span class="ic" style="--b:#330000;--c:#ff9a00">Ai</span>Illustrator</li>
+      <li><span class="ic" style="--b:#00005b;--c:#9999ff">Pr</span>Premiere Pro</li>
+      <li><span class="ic" style="--b:#00005b;--c:#9999ff">Ae</span>After Effects</li>
+      <li><span class="ic" style="--b:#7d2ae8;--c:#fff">Ca</span>Canva</li>
+    </ul>
   </div>
 </section>
 
@@ -209,9 +224,24 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 const v=document.getElementById('viewer'),vi=v.querySelector('img');
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{if(c.classList.contains('empty'))return;vi.src=c.dataset.full;vi.alt=c.querySelector('img').alt;v.showModal();}));
+document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||c.classList.contains('empty'))return;const im=c.querySelector('img');vi.src=c.dataset.full;vi.alt=im?im.alt:'';v.showModal();});
 v.querySelector('button').addEventListener('click',()=>v.close());
 v.addEventListener('click',e=>{if(e.target===v)v.close()});
+const img=document.querySelector('.hero-photo');
+if(img){const ex=['jpeg','png','webp','JPG','JPEG','PNG'];let i=0;
+const nx=()=>{if(i>=ex.length){img.remove();return}img.src='profile.'+ex[i++]};
+img.addEventListener('error',nx);
+if(img.complete&&img.naturalWidth===0)nx();}
+const g=document.getElementById('grid'),mb=document.getElementById('moreBtn');
+let loaded=false;
+/* OPTIONAL captions for extra works: number:["Title","Client, type"] */
+const CAP={"8": ["Happy Independence Day", "Autos by GT, national holiday post"], "9": ["Celebrating 1 Year", "Autos by GT, anniversary campaign"], "10": ["Brand New Car, Ready", "Autos by GT, car reveal ad"], "11": ["Happy New Month", "Autos by GT, monthly greeting"], "12": ["Taste that Feels like Home", "Palm Pot Kitchen, restaurant promo"], "13": ["Get your POP Photoshoot", "Goodluck Photography, pricing flier"], "14": ["Our Services", "The 360 Cakes and Events, services flier"], "15": ["Online Webinar", "Falcon Africa Academy, event flier"], "16": ["Matchday: England vs Argentina", "Football matchday graphic"], "17": ["He's Risen", "Personal brand, Easter greeting"], "18": ["Best Cars, Best Deals", "Autos by GT, sales ad"]};
+/* OPTIONAL: works with any file name: ["my-flier.jpg","Title","Caption"] */
+const MORE=[];
+function add(src,t,c){const b=document.createElement('button');b.className='card extra';b.dataset.full=src;const im=new Image();im.alt=t||'Design work';im.decoding='async';im.src=src;b.appendChild(im);if(t||c){const s=document.createElement('span');s.className='cap';const bb=document.createElement('b');bb.textContent=t||'';s.appendChild(bb);if(c)s.appendChild(document.createTextNode(c));b.appendChild(s);}g.appendChild(b);}
+function probe(n){if(n>150)return;const t=new Image();t.onload=()=>{const k=CAP[n]||[];add('work-'+n+'.jpg',k[0],k[1]);probe(n+1)};t.src='work-'+n+'.jpg';}
+function loadMore(){MORE.forEach(m=>add(m[0],m[1],m[2]));probe(8);}
+mb.addEventListener('click',()=>{const o=g.classList.toggle('open');if(o&&!loaded){loaded=true;loadMore();}mb.setAttribute('aria-expanded',o);mb.firstElementChild.textContent=o?'Show less':'See more work';mb.lastElementChild.textContent=o?'\u2212':'+';});
 </script>
 </body>
 </html>
