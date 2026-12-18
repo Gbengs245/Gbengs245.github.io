@@ -33,12 +33,13 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:14px}
 nav b{font-size:1.1rem}
 nav ul{display:flex;gap:26px;list-style:none;padding:0;font-size:.92rem;color:#d6e2d9}
 nav a{text-decoration:none}nav ul a:hover{color:var(--lime)}
-.hero-body{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end;margin-top:90px}
+.hero-body{display:block;margin-top:90px;max-width:52%}
+.side{margin-top:26px}
 .hey{font-size:1.2rem;font-weight:500;margin-bottom:10px}
 h1{font-weight:800;font-size:clamp(3rem,9.5vw,7.4rem);line-height:.95;letter-spacing:-.04em}
 .side .big{font-weight:800;font-size:1.35rem;line-height:1.25;margin-bottom:10px}
 .side .small{color:#c3d3c8;font-size:.95rem;max-width:34ch;margin-bottom:22px}
-.four{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:80px;font-size:.92rem;color:#d6e2d9}
+.four{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:60px;max-width:52%;font-size:.92rem;color:#d6e2d9}
 .four li{border-top:1px solid rgba(255,255,255,.28);padding-top:12px}
 
 /* trusted */
@@ -58,7 +59,7 @@ section{padding:90px 0 0}
 .card{position:relative;display:block;width:100%;margin:0 0 18px;break-inside:avoid;border:0;padding:0;cursor:zoom-in;background:var(--card);border-radius:22px;overflow:hidden;text-align:left;color:#fff;font:inherit}
 .card img{width:100%;height:auto;display:block;transition:transform .35s}
 .card:hover img{transform:scale(1.04)}
-.card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-size:.9rem;color:#cfdcd2}
+.card .cap{display:block;padding:12px 16px 16px;font-size:.88rem;color:var(--mute)}
 .card .cap b{display:block;font-size:1.02rem;color:#fff}
 .card.empty{min-height:260px}.card.empty::before{content:"Add image";position:absolute;inset:0;display:grid;place-items:center;color:#5d7064}
 dialog{border:0;background:transparent;max-width:min(94vw,1000px);padding:0}
@@ -96,7 +97,10 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 
 @media (max-width:820px){
   .hero{min-height:0}
-  .hero-photo{width:80%;height:55%;opacity:.45}
+  .hero{display:flex;flex-direction:column}
+  .hero .wrap{order:1}
+  .hero-photo{position:relative;order:2;width:100%;height:380px;opacity:.95;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+  .hero-body,.four{max-width:none}
   .hero-body,.about{grid-template-columns:1fr;gap:26px}
   .hero-body{margin-top:60px}
   .four{grid-template-columns:1fr 1fr;margin-top:46px}
@@ -134,7 +138,7 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 
 <div class="trust" aria-label="Brands I have worked with">
   <small>Brands I've helped shape</small>
-  <span>Autos by GT</span><span>House of Sunmisola</span><span>WeTalk Podcast</span><span>Gadgets by Gbengs</span><span>Good Hub Graphics</span>
+  <span>Autos by GT</span><span>House of Sunmisola</span><span>WeTalk Podcast</span><span>Wethug Studios</span><span>Gadgets by Gbengs</span><span>OOD Hub Graphics</span>
 </div>
 
 <section id="about">
@@ -144,8 +148,7 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
       <p class="lead">I'm Olujimi Olugbenga Amos, a graphic designer and social media manager.</p>
       <p>I create visual identities, marketing materials and social media content. Every project I take on starts with strategy and finishes with attention to detail.</p>
       <ul class="chips" aria-label="Industries"><li>Automotive</li><li>Fashion</li><li>Retail and e-commerce</li><li>Personal brands</li><li>Content creation</li><li>Events</li></ul>
-      <!-- Replace the number (country code, no plus or spaces) -->
-      <a class="btn" href="https://wa.me/234XXXXXXXXXX">Chat on WhatsApp <i>&rarr;</i></a>
+      <a class="btn" href="https://wa.me/2348152398212">Chat on WhatsApp <i>&rarr;</i></a>
     </div>
   </div>
 </section>
@@ -198,12 +201,11 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
 <section>
   <div class="wrap">
     <h2 class="head">Experience</h2>
-    <!-- Check these against your CV and edit freely -->
     <dl class="exp">
-      <div><dt>2025 to 2026</dt><dd>Brand Designer and Content Head<small>Autobygn, automotive</small></dd></div>
-      <div><dt>2024</dt><dd>Brand and Graphic Designer<small>Wizlab Podcast</small></dd></div>
-      <div><dt>2023 to 2024</dt><dd>Senior Graphic Designer<small>NUSSA FUNAAB</small></dd></div>
-      <div><dt>2020 to now</dt><dd>Freelance Graphic Designer and Video Editor<small>Gadgets by Gbengs, Good Hub Graphics and other brands</small></dd></div>
+      <div><dt>2025 to 2026</dt><dd>Brand Designer and Content Head<small>Autos by GT, automotive</small></dd></div>
+      <div><dt>2024</dt><dd>Brand and Graphic Designer<small>WeTalk Podcast</small></dd></div>
+      <div><dt>2023 to 2024</dt><dd>Senior Graphic Designer<small>NUESA FUNAAB</small></dd></div>
+      <div><dt>2020 to now</dt><dd>Freelance Graphic Designer, Social Media Manager and Video Editor<small>Gadgets by Gbengs, OOD Hub Graphics and other brands</small></dd></div>
     </dl>
   </div>
 </section>
@@ -212,10 +214,11 @@ footer{padding:26px 22px;color:var(--mute);font-size:.88rem;text-align:center}
   <div class="wrap">
     <h2>Let's build something your audience won't forget.</h2>
     <div class="row">
-      <a class="btn" href="https://wa.me/234XXXXXXXXXX">WhatsApp me <i>&rarr;</i></a>
-      <a class="btn ghost" href="mailto:your@email.com">Email</a>
-      <a class="btn ghost" href="https://instagram.com/yourhandle">Instagram</a>
-      <a class="btn ghost" href="tel:+234XXXXXXXXXX">Call</a>
+      <a class="btn" href="https://wa.me/2348152398212">WhatsApp me <i>&rarr;</i></a>
+      <a class="btn ghost" href="mailto:gbengestcraft@gmail.com">Email</a>
+      <a class="btn ghost" href="https://www.instagram.com/_gbengs">Instagram</a>
+      <a class="btn ghost" href="https://pin.it/1Apxw3uq5">Pinterest</a>
+      <a class="btn ghost" href="tel:+2349068655051">Call</a>
     </div>
   </div>
 </section>
@@ -228,8 +231,8 @@ document.getElementById('grid').addEventListener('click',e=>{const c=e.target.cl
 v.querySelector('button').addEventListener('click',()=>v.close());
 v.addEventListener('click',e=>{if(e.target===v)v.close()});
 const img=document.querySelector('.hero-photo');
-if(img){const ex=['jpeg','png','webp','JPG','JPEG','PNG'];let i=0;
-const nx=()=>{if(i>=ex.length){img.remove();return}img.src='profile.'+ex[i++]};
+if(img){const ex=['Profile.jpg','Profile.jpeg','Profile.png','Profile.webp','profile.jpeg','profile.png','profile.webp','profile.JPG','profile.JPEG','profile.PNG'];let i=0;
+const nx=()=>{if(i>=ex.length){img.remove();return}img.src=ex[i++]};
 img.addEventListener('error',nx);
 if(img.complete&&img.naturalWidth===0)nx();}
 const g=document.getElementById('grid'),mb=document.getElementById('moreBtn');
